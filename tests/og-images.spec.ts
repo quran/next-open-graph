@@ -50,6 +50,10 @@ const STUDY_MODE_PREMADE_PAGES = [
 // Sample chapters (first, middle, last, popular ones)
 const SAMPLE_CHAPTERS = [1, 2, 18, 36, 55, 67, 78, 114];
 
+// WhatsApp asks for a link preview image under 600 KB:
+// https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/
+const MAX_IMAGE_BYTES = 500 * 1024;
+
 // PNG signature: first 8 bytes
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
@@ -119,6 +123,7 @@ test.describe("Chapter OG Endpoint (/api/og/chapter/[id])", () => {
 
       const body = await response.body();
       expect(isPng(body), `Not a valid PNG for chapter ${id}`).toBe(true);
+      expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
     });
   }
 
@@ -131,6 +136,7 @@ test.describe("Chapter OG Endpoint (/api/og/chapter/[id])", () => {
 
         const body = await response.body();
         expect(isPng(body)).toBe(true);
+        expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
       });
     }
   });
@@ -154,6 +160,7 @@ test.describe("Chapter OG Endpoint (/api/og/chapter/[id])", () => {
 
         const body = await response.body();
         expect(isPng(body)).toBe(true);
+        expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
       });
     }
   });
@@ -190,6 +197,7 @@ test.describe("Static Page OG Endpoints", () => {
       const body = await response.body();
       expect(isPng(body), `Not a valid PNG for ${page}`).toBe(true);
       expect(body.length).toBeGreaterThan(1000);
+      expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
     });
   }
 
@@ -224,6 +232,7 @@ test.describe("Study Mode OG Endpoints", () => {
       const body = await response.body();
       expect(isPng(body), `Not a valid PNG for ${page}`).toBe(true);
       expect(body.length).toBeGreaterThan(1000);
+      expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
     });
   }
 });
@@ -420,7 +429,7 @@ test.describe("Response Quality", () => {
 
     // Image should be between 10KB and 500KB
     expect(body.length).toBeGreaterThan(10 * 1024);
-    expect(body.length).toBeLessThan(500 * 1024);
+    expect(body.length).toBeLessThan(MAX_IMAGE_BYTES);
   });
 });
 
