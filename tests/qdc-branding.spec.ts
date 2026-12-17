@@ -29,7 +29,7 @@ const PREMADE_SHA256: Record<string, string> = {
   'og_explore_answers.png': '115c6c5847d976bc1272661df8443c0b9d25f42631e62f5e8019b6f047b42a80',
   'og_learning_plans.png': '4f119d4479ec52c2379a8fc82b62a035879d3368b243614c711f9d157272d99d',
   'og_media.png': 'da7127e67e9f1059611a69de8b9de1d5023f674ccb484a8012b811668585575b',
-  'og_preparing_for_ramadan.png': '5e27c8afc63614dfa9c2398f0d46d8e592daa58742213ef1211b49d89eaf1a58',
+  'og_preparing_for_ramadan.png': '52b05375dd7112c22d29da72ea0aed0e62ae80ebe15b183a1111480b0d8c21b0',
   'og_quran_reader_study_mode_hadith.png':
     '9bec61c3107305c86953828081e6389c78918850dd1f08646df902398f355798',
   'og_quran_reader_study_mode_layers.png':
