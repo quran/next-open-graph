@@ -8,22 +8,23 @@
  * @returns {boolean}
  */
 export const isValidChapterId = (chapterId: string): boolean => {
-  const chapterIdNumber = Number(chapterId);
-  // if it's not a numeric string or it's numeric but out of the range of chapter 1->114
-  if (Number.isNaN(chapterIdNumber) || chapterIdNumber > 114 || chapterIdNumber < 1) {
+  if (!/^\d+$/.test(chapterId.trim())) {
     return false;
   }
-  return true;
+  const chapterIdNumber = Number(chapterId);
+  return Number.isInteger(chapterIdNumber) && chapterIdNumber >= 1 && chapterIdNumber <= 114;
 };
 
 /**
- * Check whether the verse number is valid by trying to convert it
- * into a number.
+ * Check whether the verse number is a valid positive integer.
  *
  * @param {string} verseId
  * @returns {boolean}
  */
 export const isValidVerseNumber = (verseId: string): boolean => {
+  if (!/^\d+$/.test(verseId.trim())) {
+    return false;
+  }
   const verseIdNumber = Number(verseId);
-  return !Number.isNaN(verseIdNumber);
+  return Number.isInteger(verseIdNumber) && verseIdNumber >= 1;
 };
