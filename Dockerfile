@@ -26,4 +26,4 @@ RUN yarn build
 
 EXPOSE 3000
 
-CMD ["pm2-runtime", "start", "server-http.mjs", "-i", "max", "--max-memory-restart", "1G"]
+CMD ["pm2-runtime", "start", "server-http.mjs", "-i", "2", "--max-memory-restart", "1G"]
